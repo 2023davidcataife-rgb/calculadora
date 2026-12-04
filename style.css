@@ -1,0 +1,221 @@
+:root {
+  --bg-pagina: #0f172a;
+  --bg-calc: #1e293b;
+  --borde-calc: #334155;
+  --bg-pantalla: #0b1120;
+  --texto-principal: #f8fafc;
+  --texto-secundario: #94a3b8;
+  --btn-num: #334155;
+  --btn-num-hover: #475569;
+  --btn-fn: #1e293b;
+  --btn-fn-hover: #293548;
+  --btn-op: #2563eb;
+  --btn-op-hover: #3b82f6;
+  --btn-peligro: #dc2626;
+  --btn-peligro-hover: #ef4444;
+  --btn-igual: #10b981;
+  --btn-igual-hover: #34d399;
+  --sombra-calc: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+  --fuente-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fuente-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-pagina) 70%);
+  color: var(--texto-principal);
+  font-family: var(--fuente-ui);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Carcasa de la calculadora */
+.calculadora {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--bg-calc);
+  border: 1px solid var(--borde-calc);
+  border-radius: 22px;
+  padding: 1.5rem;
+  box-shadow: var(--sombra-calc);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Encabezado */
+.calc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.marca {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--texto-secundario);
+}
+
+.marca small {
+  background-color: #2563eb;
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  margin-left: 4px;
+}
+
+.indicadores {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #0f172a;
+  color: var(--texto-secundario);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+}
+
+.badge.activo {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* Pantalla */
+.pantalla {
+  background-color: var(--bg-pantalla);
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  text-align: right;
+  font-family: var(--fuente-mono);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.expresion {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  min-height: 1.3rem;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.resultado {
+  font-size: 2.15rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  letter-spacing: -0.02em;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* Grilla de botones (5 columnas x 7 filas) */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+}
+
+.btn {
+  height: 50px;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--fuente-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--texto-principal);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Tipos de botones */
+.btn.num {
+  background-color: var(--btn-num);
+  font-size: 1.05rem;
+}
+
+.btn.num:hover {
+  background-color: var(--btn-num-hover);
+}
+
+.btn.fn {
+  background-color: var(--btn-fn);
+  border: 1px solid #334155;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.btn.fn:hover {
+  background-color: var(--btn-fn-hover);
+  color: #ffffff;
+}
+
+.btn.op {
+  background-color: var(--btn-op);
+  font-size: 1.15rem;
+}
+
+.btn.op:hover {
+  background-color: var(--btn-op-hover);
+}
+
+.btn.peligro {
+  background-color: var(--btn-peligro);
+  font-size: 0.85rem;
+}
+
+.btn.peligro:hover {
+  background-color: var(--btn-peligro-hover);
+}
+
+.btn.igual {
+  background-color: var(--btn-igual);
+  color: #042f2e;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.btn.igual:hover {
+  background-color: var(--btn-igual-hover);
+}
+
+/* Adaptabilidad móvil */
+@media (max-width: 440px) {
+  .calculadora {
+    padding: 1rem;
+  }
+
+  .btn {
+    height: 46px;
+    font-size: 0.88rem;
+  }
+
+  .resultado {
+    font-size: 1.85rem;
+  }
+}
