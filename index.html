@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Científica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="calculadora">
+    
+    <!-- Barra superior de estado -->
+    <header class="calc-header">
+      <span class="marca">CASIO-FX <small>PRO</small></span>
+      <div class="indicadores">
+        <span id="btnDeg" class="badge activo">DEG</span>
+        <span id="btnRad" class="badge">RAD</span>
+      </div>
+    </header>
+
+    <!-- Pantalla -->
+    <section class="pantalla">
+      <div id="pantallaExpresion" class="expresion"></div>
+      <div id="pantallaResultado" class="resultado">0</div>
+    </section>
+
+    <!-- Teclado Científico + Básico -->
+    <section class="teclado">
+      <!-- Fila 1: Trigonometría y Constantes -->
+      <button class="btn fn" data-valor="sin(">sin</button>
+      <button class="btn fn" data-valor="cos(">cos</button>
+      <button class="btn fn" data-valor="tan(">tan</button>
+      <button class="btn fn" data-valor="π">π</button>
+      <button class="btn fn" data-valor="e">e</button>
+
+      <!-- Fila 2: Logaritmos y Potencias -->
+      <button class="btn fn" data-valor="ln(">ln</button>
+      <button class="btn fn" data-valor="log(">log</button>
+      <button class="btn fn" data-valor="^2">x²</button>
+      <button class="btn fn" data-valor="^">xʸ</button>
+      <button class="btn fn" data-valor="√(">√</button>
+
+      <!-- Fila 3: Paréntesis y Borrado -->
+      <button class="btn fn" data-valor="(">(</button>
+      <button class="btn fn" data-valor=")">)</button>
+      <button class="btn fn" data-valor="!">n!</button>
+      <button class="btn peligro" data-accion="DEL">DEL</button>
+      <button class="btn peligro" data-accion="AC">AC</button>
+
+      <!-- Fila 4: Números 7-9 y Operadores -->
+      <button class="btn num" data-valor="7">7</button>
+      <button class="btn num" data-valor="8">8</button>
+      <button class="btn num" data-valor="9">9</button>
+      <button class="btn op" data-valor="÷">÷</button>
+      <button class="btn fn" data-valor="%">%</button>
+
+      <!-- Fila 5: Números 4-6 y Operadores -->
+      <button class="btn num" data-valor="4">4</button>
+      <button class="btn num" data-valor="5">5</button>
+      <button class="btn num" data-valor="6">6</button>
+      <button class="btn op" data-valor="×">×</button>
+      <button class="btn fn" data-valor="^(-1)">1/x</button>
+
+      <!-- Fila 6: Números 1-3 y Operadores -->
+      <button class="btn num" data-valor="1">1</button>
+      <button class="btn num" data-valor="2">2</button>
+      <button class="btn num" data-valor="3">3</button>
+      <button class="btn op" data-valor="−">−</button>
+      <button class="btn fn" data-accion="ANS">ANS</button>
+
+      <!-- Fila 7: Cero, Punto, Suma e Igual -->
+      <button class="btn num" data-valor="0">0</button>
+      <button class="btn num" data-valor=".">.</button>
+      <button class="btn fn" data-valor="×10^">EXP</button>
+      <button class="btn op" data-valor="+">+</button>
+      <button class="btn igual" data-accion="IGUAL">=</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
